@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-215849-8A33-DistinctPartReciprocalSupernormAsymptotic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each natural number $n$, let $D(n)$ be the sum of reciprocal supernorms over the partitions of size exactly $n$ into distinct parts. For a partition with $r$ parts $\\lambda=(\\lambda_1,\\ldots,\\lambda_r)$, its supernorm is $\\widehat N(\\lambda)=\\prod_{i=1}^r p_{\\lambda_i}$. Thus\n\n$$\nD(n)=\\sum_{\\substack{\\lambda\\vdash n\\\\ \\lambda_i\\ne\\lambda_j\\ (1\\le i<j\\le r)}}\\frac{1}{\\widehat N(\\lambda)}.\n$$\n\nLagarias and Sun ask for the leading asymptotic of this sum and whether Euler's constant appears. Establish the explicit leading term\n\n$$\nD(n)\\sim \\frac{6e^\\gamma}{\\pi^2 n}\\qquad(n\\to\\infty),\n$$\n\nwhere $\\gamma$ is the Euler–Mascheroni constant. Equivalently, $nD(n)$ tends to $6e^\\gamma/\\pi^2$ along the natural numbers.",
+          "title": "Leading asymptotic of reciprocal supernorm sums for partitions into distinct parts",
+          "value": "Determines the decay scale and leading constant for the sum over partitions into distinct parts and identifies the occurrence of the Euler–Mascheroni constant."
+        },
+        "zh": {
+          "statement": "对每个自然数 $n$，令 $D(n)$ 为大小恰为 $n$ 且部件互异的分拆的倒数超范数和。有 $r$ 个部件的分拆 $\\lambda=(\\lambda_1,\\ldots,\\lambda_r)$ 的超范数为 $\\widehat N(\\lambda)=\\prod_{i=1}^r p_{\\lambda_i}$，因此\n\n$$\nD(n)=\\sum_{\\substack{\\lambda\\vdash n\\\\ \\lambda_i\\ne\\lambda_j\\ (1\\le i<j\\le r)}}\\frac{1}{\\widehat N(\\lambda)}.\n$$\n\nLagarias 与 Sun 问这个和的渐近首项是什么，以及其中是否出现欧拉常数。证明显式首项为\n\n$$\nD(n)\\sim \\frac{6e^\\gamma}{\\pi^2 n}\\qquad(n\\to\\infty),\n$$\n\n其中 $\\gamma$ 是欧拉–马歇罗尼常数。等价地，沿全体自然数趋于无穷时，$nD(n)$ 收敛于 $6e^\\gamma/\\pi^2$。",
+          "title": "互异部件分拆的倒数超范数和的渐近首项",
+          "value": "确定互异部件分拆的倒数超范数和的衰减尺度和首项常数，并回答首项中是否出现欧拉–马歇罗尼常数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jeffrey C. Lagarias",
+          "Chenyang Sun"
+        ],
+        "locator": "Section Six, subsection Two, printed page twenty-two, immediately after Theorem Six dot One.",
+        "path": "README.md",
+        "prior_credit": "Lagarias and Sun posed the question. Their paper credits Lehmer with the distinct part asymptotic for the ordinary reciprocal norm. The explicit leading term for the reciprocal supernorm is obtained by transferring the established asymptotic for unrestricted partitions.",
+        "revision": "801bc932bce950351652affe4a74994b0b941ba5",
+        "sha256": "b71c4dcdcd3a315a0babceda235a42a1bd7c994420305c20b85a417555611ea6"
+      },
+      "state": "preparing",
+      "target_digest": "e746cabcdd87d9abb6fb9266ab8104c5f2c376b42598ce8cbafbb56404d6eb0a"
+    }
+  }
 }
