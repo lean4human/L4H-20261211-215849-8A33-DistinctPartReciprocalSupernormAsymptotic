@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $n$, let $D(n)$ be the sum of reciprocal supernorms over the partitions of size exactly $n$ into distinct parts.",
+      "id": "domain",
+      "lean_fragment": "    Finset.sum (Finset.univ : Finset (Nat.Partition n)) fun partition =>\n      if partition.parts.Nodup then",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a partition with $r$ parts $\\lambda=(\\lambda_1,\\ldots,\\lambda_r)$, its supernorm is $\\widehat N(\\lambda)=\\prod_{i=1}^r p_{\\lambda_i}$.",
+      "id": "supernorm",
+      "lean_fragment": "        1 / ((partition.parts.map (fun part => Nat.nth Nat.Prime (part - 1))).prod : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nD(n)=\\sum_{\\substack{\\lambda\\vdash n\\\\ \\lambda_i\\ne\\lambda_j\\ (1\\le i<j\\le r)}}\\frac{1}{\\widehat N(\\lambda)}.\n$$",
+      "id": "distinct-sum",
+      "lean_fragment": "    Finset.sum (Finset.univ : Finset (Nat.Partition n)) fun partition =>\n      if partition.parts.Nodup then\n        1 / ((partition.parts.map (fun part => Nat.nth Nat.Prime (part - 1))).prod : ℝ)\n      else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$p_k$ denotes the $k$-th prime in increasing order for $k\\ge 1$, with $p_1=2$.",
+      "id": "prime-index",
+      "lean_fragment": "        1 / ((partition.parts.map (fun part => Nat.nth Nat.Prime (part - 1))).prod : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Parts are positive integers and the empty partition of zero contributes one.",
+      "id": "empty-partition",
+      "lean_fragment": "    Finset.sum (Finset.univ : Finset (Nat.Partition n)) fun partition =>\n      if partition.parts.Nodup then\n        1 / ((partition.parts.map (fun part => Nat.nth Nat.Prime (part - 1))).prod : ℝ)\n      else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Establish the explicit leading term\n\n$$\nD(n)\\sim \\frac{6e^\\gamma}{\\pi^2 n}\\qquad(n\\to\\infty),\n$$\n\nwhere $\\gamma$ is the Euler–Mascheroni constant. Equivalently, $nD(n)$ tends to $6e^\\gamma/\\pi^2$ along the natural numbers.",
+      "id": "leading-asymptotic",
+      "lean_fragment": "  exact Filter.Tendsto\n    (fun n : ℕ => (n : ℝ) * distinctSupernormSum n)\n    Filter.atTop\n    (nhds (6 * Real.exp Real.eulerMascheroniConstant / Real.pi ^ 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-801bc932bce950351652affe4a74994b0b941ba5",
+  "reading": {
+    "en": {
+      "contribution": "The formal target specifies the leading term. The sum decays like the reciprocal of the size, with coefficient six times the exponential of the Euler–Mascheroni constant divided by the square of pi.",
+      "credit": "Jeffrey C. Lagarias and Chenyang Sun posed the question. D. H. Lehmer established the corresponding result for ordinary reciprocal norms. The Trureturing contributors proved the asymptotic for the unrestricted supernorm sum, which the supplied paper argument uses to determine the distinct-part coefficient.",
+      "motivation": "Lagarias and Sun ask how fast the sum of reciprocal supernorms decays for partitions of a fixed size into distinct parts, and whether the Euler–Mascheroni constant enters the leading term.",
+      "statement": "For each natural number $n$, let $D(n)$ be the sum of reciprocal supernorms over the partitions of size exactly $n$ into distinct parts. For a partition with $r$ parts $\\lambda=(\\lambda_1,\\ldots,\\lambda_r)$, its supernorm is $\\widehat N(\\lambda)=\\prod_{i=1}^r p_{\\lambda_i}$. Thus\n\n$$\nD(n)=\\sum_{\\substack{\\lambda\\vdash n\\\\ \\lambda_i\\ne\\lambda_j\\ (1\\le i<j\\le r)}}\\frac{1}{\\widehat N(\\lambda)}.\n$$\n\nLagarias and Sun ask for the leading asymptotic of this sum and whether Euler's constant appears. Establish the explicit leading term\n\n$$\nD(n)\\sim \\frac{6e^\\gamma}{\\pi^2 n}\\qquad(n\\to\\infty),\n$$\n\nwhere $\\gamma$ is the Euler–Mascheroni constant. Equivalently, $nD(n)$ tends to $6e^\\gamma/\\pi^2$ along the natural numbers.",
+      "title": "Leading asymptotic of reciprocal supernorm sums for partitions into distinct parts"
+    },
+    "zh": {
+      "contribution": "形式化命题给出显式首项。该和按大小的倒数衰减，首项系数等于欧拉–马歇罗尼常数的指数值乘以六，再除以圆周率的平方。",
+      "credit": "Jeffrey C. Lagarias 与 Chenyang Sun 提出原问题。D. H. Lehmer 证明了普通倒数范数的对应结果。Trureturing 贡献者证明了允许重复部件时的倒数超范数和的首项，交接材料中的纸笔论证以该结果求出互异部件情形的首项系数。",
+      "motivation": "Lagarias 与 Sun 询问大小固定且部件互异时，分拆的倒数超范数和以何种尺度衰减，以及欧拉–马歇罗尼常数是否出现在首项中。",
+      "statement": "对每个自然数 $n$，令 $D(n)$ 为大小恰为 $n$ 且部件互异的分拆的倒数超范数和。有 $r$ 个部件的分拆 $\\lambda=(\\lambda_1,\\ldots,\\lambda_r)$ 的超范数为 $\\widehat N(\\lambda)=\\prod_{i=1}^r p_{\\lambda_i}$，因此\n\n$$\nD(n)=\\sum_{\\substack{\\lambda\\vdash n\\\\ \\lambda_i\\ne\\lambda_j\\ (1\\le i<j\\le r)}}\\frac{1}{\\widehat N(\\lambda)}.\n$$\n\nLagarias 与 Sun 问这个和的渐近首项是什么，以及其中是否出现欧拉常数。证明显式首项为\n\n$$\nD(n)\\sim \\frac{6e^\\gamma}{\\pi^2 n}\\qquad(n\\to\\infty),\n$$\n\n其中 $\\gamma$ 是欧拉–马歇罗尼常数。等价地，沿全体自然数趋于无穷时，$nD(n)$ 收敛于 $6e^\\gamma/\\pi^2$。",
+      "title": "互异部件分拆的倒数超范数和的渐近首项"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-215849-8A33-DistinctPartReciprocalSupernormAsymptotic",
+  "review_scope": {
+    "boundary_cases": "The empty partition has size zero and supernorm one. A single positive part is distinct, while any repeated part makes the partition contribute zero.",
+    "correspondence": {
+      "conclusion": "The exact leading coefficient in the frozen proposition provides the decay scale and the appearance of the Euler–Mascheroni constant asked about in the paper.",
+      "correspondence": "Natural partitions encode exact size, their distinct parts are selected by the multiset predicate, the reciprocal prime product is taken in the reals, and a natural-number limit encodes the asymptotic.",
+      "definitions": "The size and supernorm definitions are in Section Two. Equation Three dot One specifies summation at exact size, with Section Six restricting to distinct parts.",
+      "hypotheses": "The input is a natural size. Parts are positive and pairwise distinct within the contributing partitions. The sum and limit have no further mathematical assumptions.",
+      "reviewer": "site-review-c4RtqQ_YNiKZwf26NICfSMOrs1jl-P7wgEbka4pRB68",
+      "scope": "The statement formalizes the exact-size distinct-parts question in that subsection, including the question about the constant in the leading term.",
+      "source_statement": "The first arXiv version of Lagarias and Sun asks in Section Six, subsection Two for the analogous distinct-part supernorm asymptotic at each exact size and whether Euler’s constant appears."
+    },
+    "dependencies": "The frozen Lean statement imports Mathlib for partitions, finite sums, prime enumeration, real constants and topology. The supplied derivation uses the known unrestricted asymptotic as a mathematical input.",
+    "domains": "Sizes and parts are natural numbers. The parts of a partition are positive. The finite weights, scaled values and limit constant are real.",
+    "nonvacuity": "The finite sum at every positive size contains a positive single-part contribution. The asymptotic coefficient is positive, and the limit runs over an unbounded sequence.",
+    "preparer": "site-publication-801bc932bce950351652affe4a74994b0b941ba5",
+    "reviewer": "site-review-c4RtqQ_YNiKZwf26NICfSMOrs1jl-P7wgEbka4pRB68",
+    "source_sha256": "b71c4dcdcd3a315a0babceda235a42a1bd7c994420305c20b85a417555611ea6",
+    "target_digest": "e746cabcdd87d9abb6fb9266ab8104c5f2c376b42598ce8cbafbb56404d6eb0a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jeffrey C. Lagarias",
+      "Chenyang Sun"
+    ],
+    "locator": "Section Six, subsection Two, printed page twenty-two, immediately after Theorem Six dot One.",
+    "path": "README.md",
+    "prior_credit": "Lagarias and Sun posed the question. Their paper credits Lehmer with the distinct part asymptotic for the ordinary reciprocal norm. The explicit leading term for the reciprocal supernorm is obtained by transferring the established asymptotic for unrestricted partitions.",
+    "revision": "801bc932bce950351652affe4a74994b0b941ba5",
+    "sha256": "b71c4dcdcd3a315a0babceda235a42a1bd7c994420305c20b85a417555611ea6"
+  },
+  "source_digest": "b71c4dcdcd3a315a0babceda235a42a1bd7c994420305c20b85a417555611ea6",
+  "sources": {
+    "README.md": {
+      "sha256": "b71c4dcdcd3a315a0babceda235a42a1bd7c994420305c20b85a417555611ea6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let distinctSupernormSum (n : ℕ) : ℝ :=\n    Finset.sum (Finset.univ : Finset (Nat.Partition n)) fun partition =>\n      if partition.parts.Nodup then\n        1 / ((partition.parts.map (fun part => Nat.nth Nat.Prime (part - 1))).prod : ℝ)\n      else 0\n  exact Filter.Tendsto\n    (fun n : ℕ => (n : ℝ) * distinctSupernormSum n)\n    Filter.atTop\n    (nhds (6 * Real.exp Real.eulerMascheroniConstant / Real.pi ^ 2))\n",
+    "state": "preparing",
+    "target_digest": "e746cabcdd87d9abb6fb9266ab8104c5f2c376b42598ce8cbafbb56404d6eb0a"
+  },
+  "target_id": "proposition"
+}

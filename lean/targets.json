@@ -24,6 +24,30 @@
           "value": "确定互异部件分拆的倒数超范数和的衰减尺度和首项常数，并回答首项中是否出现欧拉–马歇罗尼常数。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty partition has size zero and supernorm one. A single positive part is distinct, while any repeated part makes the partition contribute zero.",
+        "correspondence": {
+          "conclusion": "The exact leading coefficient in the frozen proposition provides the decay scale and the appearance of the Euler–Mascheroni constant asked about in the paper.",
+          "correspondence": "Natural partitions encode exact size, their distinct parts are selected by the multiset predicate, the reciprocal prime product is taken in the reals, and a natural-number limit encodes the asymptotic.",
+          "definitions": "The size and supernorm definitions are in Section Two. Equation Three dot One specifies summation at exact size, with Section Six restricting to distinct parts.",
+          "hypotheses": "The input is a natural size. Parts are positive and pairwise distinct within the contributing partitions. The sum and limit have no further mathematical assumptions.",
+          "reviewer": "site-review-c4RtqQ_YNiKZwf26NICfSMOrs1jl-P7wgEbka4pRB68",
+          "scope": "The statement formalizes the exact-size distinct-parts question in that subsection, including the question about the constant in the leading term.",
+          "source_statement": "The first arXiv version of Lagarias and Sun asks in Section Six, subsection Two for the analogous distinct-part supernorm asymptotic at each exact size and whether Euler’s constant appears."
+        },
+        "dependencies": "The frozen Lean statement imports Mathlib for partitions, finite sums, prime enumeration, real constants and topology. The supplied derivation uses the known unrestricted asymptotic as a mathematical input.",
+        "domains": "Sizes and parts are natural numbers. The parts of a partition are positive. The finite weights, scaled values and limit constant are real.",
+        "evidence": {
+          "audit_sha256": "834b6e752fd5b4c6d3cc4b97d640e2f4a69062c873fff32efdd9ac8e794862b6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a89faed9a42ee490b7b657428c1e54f9ebcc1b9a92b1237a1def130bd0b65b92"
+        },
+        "nonvacuity": "The finite sum at every positive size contains a positive single-part contribution. The asymptotic coefficient is positive, and the limit runs over an unbounded sequence.",
+        "preparer": "site-publication-801bc932bce950351652affe4a74994b0b941ba5",
+        "reviewer": "site-review-c4RtqQ_YNiKZwf26NICfSMOrs1jl-P7wgEbka4pRB68",
+        "source_sha256": "b71c4dcdcd3a315a0babceda235a42a1bd7c994420305c20b85a417555611ea6",
+        "target_digest": "e746cabcdd87d9abb6fb9266ab8104c5f2c376b42598ce8cbafbb56404d6eb0a"
+      },
       "source": {
         "authors": [
           "Jeffrey C. Lagarias",
@@ -35,7 +59,7 @@
         "revision": "801bc932bce950351652affe4a74994b0b941ba5",
         "sha256": "b71c4dcdcd3a315a0babceda235a42a1bd7c994420305c20b85a417555611ea6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e746cabcdd87d9abb6fb9266ab8104c5f2c376b42598ce8cbafbb56404d6eb0a"
     }
   }

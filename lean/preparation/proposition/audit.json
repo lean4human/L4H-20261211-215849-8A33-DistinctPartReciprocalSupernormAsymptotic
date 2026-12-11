@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes size zero. Its empty partition satisfies the distinctness predicate.",
+      "clause": "domain",
+      "conclusion": "The universal finite set enumerates each exact-size partition once. The multiset predicate selects precisely the partitions with pairwise different parts.",
+      "definitions": "The paper defines size as the sum of the parts. The native partition type fixes that size, and its parts form a multiset.",
+      "dependencies": "The domain uses Mathlib natural partitions, finite enumeration and the multiset distinctness predicate.",
+      "hypotheses": "The partition type supplies positive parts. The distinctness predicate is applied to each partition in the sum.",
+      "nonvacuity": "At each positive size the single-part partition belongs to the selected domain.",
+      "quantifiers": "The sum is defined for every natural size and ranges over every partition of that exact size.",
+      "scope_and_credit": "Lagarias and Sun define the size ensemble in Section Two, subsection Three, and impose distinct parts in Section Six, subsection Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty multiset the product is one, so the reciprocal weight is one.",
+      "clause": "supernorm",
+      "conclusion": "The positive integer product becomes a real denominator. Taking its real reciprocal gives the manuscript weight.",
+      "definitions": "The map assigns the prime indexed by a part to each entry. The multiset product gives the supernorm and ignores the order in which the parts are listed.",
+      "dependencies": "The encoding uses the Mathlib enumeration of primes, multiset map and product, and the coercion from natural numbers to reals.",
+      "hypotheses": "Parts are positive. The prime assigned to each part is positive, so the resulting supernorm is positive.",
+      "nonvacuity": "A single part equal to one contributes a factor of two and thus has reciprocal weight one half.",
+      "quantifiers": "The product uses one factor for every part of each partition, with the manuscript indices running from one to the number of parts.",
+      "scope_and_credit": "Section Two, subsection Two of Lagarias and Sun supplies this definition and credits Dawsey, Just and Schneider for introducing the supernorm.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size two the single part two contributes one third. The partition with two parts equal to one contributes zero.",
+      "clause": "distinct-sum",
+      "conclusion": "Adding the reciprocal weights with the distinctness predicate gives exactly the finite restricted sum in the displayed definition.",
+      "definitions": "The divisibility-style partition notation in the display specifies the exact size. Multiset distinctness is equivalent to the displayed pairwise inequality among the listed parts.",
+      "dependencies": "Mathlib finite summation and multiset distinctness implement the restriction in the displayed sum.",
+      "hypotheses": "Each term is weighted by the reciprocal of a positive prime product. Partitions with a repeated part contribute zero in the Lean enumeration.",
+      "nonvacuity": "For all positive sizes the partition with one part gives a strictly positive contribution, and the other summands are nonnegative.",
+      "quantifiers": "At each natural size the sum includes each partition obeying the pairwise inequality for every ordered pair of indices with the first index smaller.",
+      "scope_and_credit": "The exact-size reciprocal supernorm convention is Equation Three dot One. Section Six, subsection Two adds the distinct-parts condition to that convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper assigns a conventional value at prime index zero. Every actual part is positive, and the empty partition contributes through the empty product.",
+      "clause": "prime-index",
+      "conclusion": "The first part value maps to two, and every larger part maps to the corresponding prime in increasing order.",
+      "definitions": "The natural prime enumeration starts at index zero. Subtracting one from the positive part gives the one-based prime indexing in the manuscript.",
+      "dependencies": "The identification uses the ordered enumeration of natural numbers satisfying Mathlib’s primality predicate.",
+      "hypotheses": "Membership in the parts of a natural partition provides the positivity needed before subtracting one.",
+      "nonvacuity": "The part of size one is present in the partition of size one, so the initial index is exercised by the sum.",
+      "quantifiers": "The manuscript indexes primes by every positive integer, and the target uses this rule for every part in the multiset.",
+      "scope_and_credit": "The prime indexing convention is stated in the introduction and in Section Two, subsection Two of Lagarias and Sun.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scaled sequence has value zero at zero. The limit along natural numbers tending to infinity concerns the eventual tail.",
+      "clause": "empty-partition",
+      "conclusion": "The empty multiset is distinct and its reciprocal supernorm contributes one to the sum at zero.",
+      "definitions": "The partition type at size zero has the empty parts multiset. The empty product is one.",
+      "dependencies": "This uses the partition positivity and total-size conditions and the standard empty multiset product.",
+      "hypotheses": "A positive part would give positive total size, so the size-zero partition has no parts.",
+      "nonvacuity": "The zero-size sum is one, and positive sizes each admit a single-part partition.",
+      "quantifiers": "The positivity requirement applies to each actual part, including when the part multiset is empty and the requirement holds vacuously.",
+      "scope_and_credit": "The empty-partition convention follows the size and supernorm definitions in Section Two of Lagarias and Sun.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The displayed asymptotic applies at infinity. The Lean scaled sequence is also defined at zero.",
+      "clause": "leading-asymptotic",
+      "conclusion": "The target asserts that size times the restricted sum converges to six times the exponential of the Euler–Mascheroni constant divided by the square of pi. This is equivalent to the displayed leading term.",
+      "definitions": "The target uses the Euler–Mascheroni constant, its real exponential, and the square of the circle constant in the denominator.",
+      "dependencies": "The statement uses the real topology and constants from Mathlib. The paper argument for the value also uses the unrestricted asymptotic and a coefficient transfer.",
+      "hypotheses": "The leading coefficient is strictly positive and the size is eventually positive, which permits division when expressing asymptotic equivalence.",
+      "nonvacuity": "The scale and nonzero coefficient answer the leading-term question and exhibit the occurrence of the Euler–Mascheroni constant.",
+      "quantifiers": "The limit ranges over the entire natural-number sequence as the size tends to infinity.",
+      "scope_and_credit": "Lagarias and Sun posed the question. The explicit leading coefficient is the value derived in the supplied paper argument from the established unrestricted asymptotic.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a89faed9a42ee490b7b657428c1e54f9ebcc1b9a92b1237a1def130bd0b65b92",
+  "repository": "lean4human/L4H-20261211-215849-8A33-DistinctPartReciprocalSupernormAsymptotic",
+  "reviewer_operation": "site-review-c4RtqQ_YNiKZwf26NICfSMOrs1jl-P7wgEbka4pRB68",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed paper gives positive integer partitions and their size in Section Two, defines the prime product and empty partition convention in the same section, gives the reciprocal sum at exact size in Equation Three dot One, and asks for the asymptotics with distinct parts and the occurrence of Euler’s constant on page twenty-two. The frozen manuscript and Lean capture each definition and both aspects of the question by giving the explicit positive leading coefficient and its limit. The authors receive credit for the question and the supplied derivation accounts for the specified value.",
+  "source_digest": "b71c4dcdcd3a315a0babceda235a42a1bd7c994420305c20b85a417555611ea6",
+  "target_id": "proposition"
+}
