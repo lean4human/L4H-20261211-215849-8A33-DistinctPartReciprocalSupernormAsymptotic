@@ -1,4 +1,3 @@
-import Target
 import DistinctGeneratingFunction
 import PrimeWeightTail
 import SummableFirstMoment
@@ -38,15 +37,22 @@ private theorem bound_from_scaled_limit (a : ℕ → ℝ) {L : ℝ}
     _ ≤ 2 * B := mul_le_mul_of_nonneg_left (hb n) (by norm_num)
     _ ≤ M := le_max_right _ _
 
-/-- Reduces the frozen distinct-part target to the known full-partition limit
-and the prime number theorem's lower estimate for the n-th prime. -/
+/-- The reciprocal supernorm sum over partitions into distinct parts. -/
+noncomputable def distinctSupernormSum (n : ℕ) : ℝ := by
+  classical
+  exact ∑ p : Nat.Partition n,
+    if p.parts.Nodup then 1 / ((p.parts.map (fun k => Nat.nth Nat.Prime (k - 1))).prod : ℝ)
+    else 0
+
+/-- Transfers the unrestricted partition limit using a lower bound for the n-th prime. -/
 theorem distinct_limit_of_full_limit
     (hAll : Tendsto (fun n : ℕ => (n : ℝ) *
       ∑ p : Nat.Partition n, (p.parts.map primeWeight).prod)
       atTop (𝓝 (Real.exp Real.eulerMascheroniConstant)))
     (hPrimes : ∃ c : ℝ, 0 < c ∧ ∀ᶠ i : ℕ in atTop,
       c * (((i + 1 : ℕ) : ℝ) * Real.log (i + 1 : ℕ)) ≤ (Nat.nth Nat.Prime i : ℝ)) :
-    wishpool_target_prop := by
+    Tendsto (fun n : ℕ => (n : ℝ) * distinctSupernormSum n) atTop
+      (𝓝 (6 * Real.exp Real.eulerMascheroniConstant / Real.pi ^ 2)) := by
   classical
   let a (n : ℕ) := ∑ p : Nat.Partition n, (p.parts.map primeWeight).prod
   let u (i : ℕ) := -(primeWeight (i + 1)) ^ 2
@@ -61,12 +67,11 @@ theorem distinct_limit_of_full_limit
   have hlim := convolution_first_moment a b hM hAll hbound hb
   rw [hbval, show Real.exp Real.eulerMascheroniConstant * (6 / Real.pi ^ 2) =
     6 * Real.exp Real.eulerMascheroniConstant / Real.pi ^ 2 by ring] at hlim
-  unfold wishpool_target_prop
+  unfold distinctSupernormSum
   apply hlim.congr
   intro n
   congr 1
   rw [← distinct_convolution primeWeight n]
   simp only [prime_weight_product]
-
 
 end ReciprocalSupernorm
